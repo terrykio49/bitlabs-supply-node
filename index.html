@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum | BitLabs Elite Supply Node</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=JetBrains+Mono:wght@500&display=swap');
+        
+        :root {
+            --brand: #0066ff;
+            --bg: #020203;
+            --card: #0a0a0c;
+            --border: rgba(255, 255, 255, 0.08);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .mono { font-family: 'JetBrains Mono', monospace; }
+
+        .bento-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .bento-card:hover {
+            border-color: rgba(0, 102, 255, 0.3);
+            box-shadow: 0 0 40px rgba(0, 102, 255, 0.05);
+        }
+
+        .glow {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background: var(--brand);
+            filter: blur(100px);
+            opacity: 0.1;
+            pointer-events: none;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+
+        .stat-value {
+            font-size: clamp(2rem, 5vw, 5rem);
+            line-height: 1;
+            font-weight: 800;
+            letter-spacing: -0.05em;
+        }
+    </style>
+</head>
+<body class="min-h-screen selection:bg-blue-500/30">
+
+    <!-- Global Header -->
+    <header class="sticky top-0 z-50 border-b border-white/5 bg-black/60 backdrop-blur-xl">
+        <div class="max-w-[1400px] mx-auto px-6 h-20 flex justify-between items-center">
+            <div class="flex items-center gap-4">
+                <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-blue-400 rounded-xl flex items-center justify-center shadow-lg shadow-blue-600/20">
+                    <i class="fas fa-bolt text-white"></i>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-sm uppercase tracking-tighter italic">BitLabs<span class="text-blue-500">Node</span></h1>
+                    <p class="text-[9px] font-bold text-white/30 uppercase tracking-widest">Enterprise Supply v4.2</p>
+                </div>
+            </div>
+
+            <div class="hidden lg:flex items-center gap-6">
+                <div class="flex items-center gap-2 px-4 py-2 bg-white/5 rounded-full border border-white/5">
+                    <div class="w-1.5 h-1.5 bg-green-500 rounded-full animate-ping"></div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-white/50">Vercel Edge: Optimal</span>
+                </div>
+                <div id="ltcDisplay" class="mono text-[11px] text-blue-400 font-bold px-4 py-2 bg-blue-500/5 rounded-full border border-blue-500/10">
+                    LTC: $--.--
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-[1400px] mx-auto p-6 md:p-10">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            
+            <!-- MAIN REVENUE BENTO -->
+            <div class="lg:col-span-8 bento-card p-8 md:p-12 group">
+                <div class="glow top-0 left-0"></div>
+                <div class="flex flex-col h-full justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-8">
+                            <span class="text-[10px] font-black uppercase tracking-[0.4em] text-white/30">Aggregated Partner Yield</span>
+                            <span class="text-[10px] font-bold text-blue-500 bg-blue-500/10 px-2 py-1 rounded">AWAITING PAYOUT</span>
+                        </div>
+                        <div class="flex items-baseline gap-4 mb-4">
+                            <span class="text-4xl md:text-5xl font-light text-white/20">$</span>
+                            <span class="stat-value tabular-nums tracking-tighter" id="balance">0.00</span>
+                            <span class="text-xl font-bold text-white/20">USD</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 mt-12 pt-8 border-t border-white/5">
+                        <div class="space-y-1">
+                            <p class="text-[9px] font-black text-white/20 uppercase tracking-widest">Exodus Value</p>
+                            <p class="mono text-sm text-blue-400 font-bold" id="ltcVal">0.0000 LTC</p>
+                        </div>
+                        <div class="space-y-1">
+                            <p class="text-[9px] font-black text-white/20 uppercase tracking-widest">Protocol</p>
+                            <p class="text-sm font-bold text-green-500">BitLabs_Secure</p>
+                        </div>
+                        <div class="hidden sm:block space-y-1">
+                            <p class="text-[9px] font-black text-white/20 uppercase tracking-widest">Handshake</p>
+                            <p class="text-sm font-bold text-white/60">Verified</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WALLET BENTO -->
+            <div class="lg:col-span-4 bento-card p-8 flex flex-col bg-gradient-to-b from-blue-600/[0.03] to-transparent">
+                <div class="mb-8">
+                    <div class="w-12 h-12 bg-white/5 rounded-2xl flex items-center justify-center border border-white/10 mb-6">
+                        <i class="fas fa-shield-halved text-blue-500 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-extrabold mb-2 italic">Exodus Terminal</h3>
+                    <p class="text-xs text-white/40 leading-relaxed">
+                        Automatic non-custodial exfiltration. Revenue is converted at real-time market rates and pushed to your vault.
+                    </p>
+                </div>
+
+                <div class="space-y-4 mb-8">
+                    <div class="relative group/input">
+                        <label class="text-[9px] font-black text-white/20 uppercase tracking-widest block mb-2 px-1">LTC Destination Address</label>
+                        <input type="text" id="ltcAddr" placeholder="Paste Exodus LTC Address..." 
+                            class="w-full bg-black/40 border border-white/5 p-4 rounded-2xl text-xs mono text-blue-400 focus:border-blue-500/50 outline-none transition-all placeholder:text-white/10">
+                        <div class="absolute inset-0 rounded-2xl border border-blue-500/0 group-focus-within/input:border-blue-500/20 pointer-events-none"></div>
+                    </div>
+                </div>
+
+                <button class="w-full py-5 bg-white text-black font-black rounded-2xl hover:bg-blue-600 hover:text-white transition-all uppercase tracking-widest text-[10px] flex items-center justify-center gap-3 shadow-2xl shadow-black">
+                    <i class="fas fa-paper-plane"></i>
+                    Execute Transfer
+                </button>
+            </div>
+
+            <!-- SUPPLY FEED BENTO (NO BUTTONS) -->
+            <div class="lg:col-span-7 bento-card flex flex-col">
+                <div class="p-8 border-b border-white/5 flex items-center justify-between bg-white/[0.01]">
+                    <h3 class="text-xs font-black uppercase tracking-[0.3em] text-white/30">BitLabs Integration Status</h3>
+                    <div class="flex gap-2">
+                        <div class="w-2 h-2 rounded-full bg-blue-500"></div>
+                        <div class="w-2 h-2 rounded-full bg-white/10"></div>
+                    </div>
+                </div>
+                <div class="p-4 grid gap-4 h-full">
+                    <!-- Feed Item 1 -->
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-6 p-8 bg-white/[0.02] border border-white/5 rounded-3xl group/item">
+                        <div class="flex items-center gap-6 w-full">
+                            <div class="w-14 h-14 bg-black rounded-2xl border border-white/10 flex items-center justify-center text-blue-500 text-xl shadow-inner">
+                                <i class="fas fa-satellite-dish"></i>
+                            </div>
+                            <div class="flex-grow">
+                                <h4 class="font-bold text-lg">BitLabs Direct Feed</h4>
+                                <p class="text-[10px] font-bold text-white/20 uppercase tracking-widest">Awaiting API Key Verification</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-[10px] font-bold text-blue-500 bg-blue-500/10 px-3 py-1 rounded-full uppercase tracking-widest">Standby</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Feed Item 2 -->
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-6 p-8 bg-white/[0.02] border border-white/5 rounded-3xl group/item">
+                        <div class="flex items-center gap-6 w-full">
+                            <div class="w-14 h-14 bg-black rounded-2xl border border-white/10 flex items-center justify-center text-blue-400 text-xl shadow-inner">
+                                <i class="fas fa-layer-group"></i>
+                            </div>
+                            <div class="flex-grow">
+                                <h4 class="font-bold text-lg">Survey Wall Documentation</h4>
+                                <p class="text-[10px] font-bold text-white/20 uppercase tracking-widest">iFrame & Webhook Endpoint Ready</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-[10px] font-bold text-green-500 bg-green-500/10 px-3 py-1 rounded-full uppercase tracking-widest">Online</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LOGS BENTO -->
+            <div class="lg:col-span-5 bento-card p-0 flex flex-col">
+                <div class="p-6 border-b border-white/5 flex items-center justify-between">
+                    <span class="text-[10px] font-black uppercase tracking-widest text-white/30">Network Socket</span>
+                    <i class="fas fa-terminal text-[10px] text-blue-500"></i>
+                </div>
+                <div id="logStream" class="p-6 h-[300px] overflow-y-auto custom-scrollbar mono text-[10px] space-y-3">
+                    <div class="text-white/20 italic">Initializing secure socket connection...</div>
+                    <div class="text-blue-500/60 font-bold">> [SYS] BitLabs Node ID: BL-8829-PRO</div>
+                    <div class="text-white/40">> [NET] Waiting for BitLabs Publisher Handshake...</div>
+                    <div class="text-white/20">> [WEBHOOK] Endpoint active: /api/payouts/ltc</div>
+                </div>
+                <div class="mt-auto p-4 border-t border-white/5 bg-white/[0.01]">
+                    <div class="flex justify-between text-[8px] font-bold uppercase tracking-[0.2em] text-white/10">
+                        <span>CPU: 1.2%</span>
+                        <span>NET: 0.0kb/s</span>
+                        <span>GEO: Global Edge</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="py-20 text-center">
+        <div class="inline-flex items-center gap-4 px-6 py-2 bg-white/5 border border-white/5 rounded-full">
+            <span class="text-[9px] font-black uppercase tracking-[0.5em] text-white/20 italic">Quantum Supply Node // Enterprise License Verified</span>
+        </div>
+    </footer>
+
+    <script>
+        let ltcPrice = 98.40;
+
+        async function updatePrice() {
+            try {
+                const res = await fetch('https://api.coinbase.com/v2/prices/LTC-USD/spot');
+                const data = await res.json();
+                ltcPrice = parseFloat(data.data.amount);
+                document.getElementById('ltcDisplay').innerText = `LTC: $${ltcPrice.toFixed(2)}`;
+            } catch (e) { console.error("Price fetch failed"); }
+        }
+
+        setInterval(updatePrice, 60000);
+        updatePrice();
+    </script>
+
+</body>
+</html>
